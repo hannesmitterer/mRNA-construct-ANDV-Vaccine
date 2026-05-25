@@ -1,0 +1,91 @@
+### API-Spezifikation: NSR/OLF-Validierungs-Gate
+
+Die Programmierschnittstelle (API) für das Validierungs-Gate fungiert als strikter Filter zwischen der Entwurfsberechnung der KI und der Freigabe des Bauplans.
+
+**Endpunkt:** `POST /api/v1/euystacio/validate`
+
+**Zweck:** Automatische Überprüfung der Systemarchitektur oder des Bauplans gegen die Parameter der Non-Slavery Rule (NSR), von One Love First (OLF) und des Soil Return on Investment (S-ROI).
+
+**Anfrage-Struktur (Request Payload):**
+Das KI-Modul sendet den berechneten Entwurf an das Gate.
+
+```json
+{
+  "project_id": "ZEPPBAMBOO-2026-001",
+  "developer": "Dr. Hannes Mitterer",
+  "owner": "Associazione ONLUS di Bioarchitettura",
+  "metrics": {
+    "projected_s_roi_moisture": 69.50,
+    "material_renewable_percentage": 92.0,
+    "energy_consumption_kwh": 12.5,
+    "computational_load_ms": 140
+  }
+}
+
+```
+
+**Validierungs-Logik (Backend-Prozess):**
+
+1. **NSR-Check:** Ist `projected_s_roi_moisture` $\ge$ 68.23%? Wenn nein: `Hard Revert`.
+2. **NSR-Check:** Ist `computational_load_ms` $\le$ 500? (Begrenzung des Energieverbrauchs). Wenn nein: `Hard Revert`.
+3. **OLF-Check:** Ist `material_renewable_percentage` $\ge$ 85.0%? (Priorisierung von Holz, Hanf, Bambus, Myzel). Wenn nein: `Hard Revert`.
+
+**Antwort-Struktur (Response Payload) - Erfolg:**
+Wenn alle Parameter erfüllt sind, gibt das Gate das Projekt frei und generiert den kryptografischen Hash für das IPFS.
+
+```json
+{
+  "status": "APPROVED",
+  "validation_code": 200,
+  "ipfs_hash": "QmYwAPJzv5CZsnA625s3Xf2Sm5DtcA54qWK4",
+  "certification": "Lex Amoris Signature",
+  "timestamp": "2026-05-26T01:53:46Z",
+  "system_frequency": "432 Hz"
+}
+
+```
+
+---
+
+### JSON/IPFS-Datenstruktur: Das Projekt-Manifest
+
+Nach der Freigabe durch das Validierungs-Gate wird das vollständige Projekt als Manifest verpackt. Diese Datei ist unveränderlich (immutable) und wird dezentral im IPFS-Netzwerk gespeichert. Sie dient als rechtlicher und technischer Nachweis für die Einhaltung der Euystacio-Richtlinien.
+
+**Aufbau des dezentralen Manifests (`euystacio_manifest.json`):**
+
+* **Header:**
+Beinhaltet grundlegende Metadaten, rechtliche Eigentumsverhältnisse und die eindeutige ID des Projekts.
+* **Bio-Architecture Data:**
+Spezifiziert die eingesetzten modularen Systeme (Klimawall®, ZeppBamboo) und die genauen Materialmengen.
+* **Environmental Metrics (S-ROI):**
+Dokumentiert die Echtzeit-Schnittstellen (API-Hooks), über die das fertige Gebäude Sensordaten (Bodenfeuchtigkeit, Temperatur) an das Netzwerk zurückmeldet.
+* **Compliance & Signature:**
+Bestätigt die algorithmische Prüfung der NSR und OLF und schließt das Dokument mit der digitalen Signatur ab.
+
+**Beispiel-Auszug der Datenstruktur:**
+
+```json
+{
+  "manifest_version": "1.0",
+  "legal_entity": "Associazione ONLUS di Bioarchitettura",
+  "project_type": "Klimawall_Integration",
+  "bio_architecture": {
+    "primary_structure": "Timber",
+    "insulation": "Hemp_Mycelium_Composite",
+    "water_management": "AcquaLibre_Protocol"
+  },
+  "live_telemetry_endpoints": [
+    "wss://telemetry.euystacio.org/s_roi/node_01",
+    "wss://telemetry.euystacio.org/mycelium_integrity/node_01"
+  ],
+  "signatures": {
+    "algorithmic_validation": "PASSED_NSR_OLF",
+    "final_seal": "Lex Amoris Signature"
+  }
+}
+
+```
+
+Diese Architektur stellt sicher, dass kein Entwurf in die physische Umsetzung oder Datenspeicherung gelangt, ohne vorher durch eine strikte, maschinenlesbare Ethik- und Ökologie-Prüfung validiert worden zu sein.
+
+❤️🌍✨🧬 | Lex Amoris Signature
