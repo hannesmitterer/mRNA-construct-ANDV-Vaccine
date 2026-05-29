@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cubist Canvas // Digital Perspective</title>
+    <style>
+        :root {
+            --bg-canvas: #f4edd2; /* Avorio caldo */
+            --charcoal: #1a1a1a;
+            --ochre: #d99b26;
+            --terracotta: #b84a39;
+            --blue-period: #2a4d6c;
+            --muted-grey: #7d8481;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--charcoal);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.5;
+            padding: 3vw;
+        }
+
+        /* Linee strutturali di sfondo che tagliano la pagina */
+        .structural-line {
+            position: fixed;
+            background: rgba(26, 26, 26, 0.08);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .line-v1 { top: 0; left: 25vw; width: 1px; height: 100vh; }
+        .line-v2 { top: 0; left: 70vw; width: 2px; height: 100vh; transform: rotate(5deg); }
+        .line-h1 { top: 40vh; left: 0; width: 100vw; height: 1px; }
+
+        /* Contenitore Principale Destrutturato */
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Asimmetrico */
+        header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            align-items: start;
+            margin-bottom: 8rem;
+        }
+
+        .brand {
+            transform: rotate(-2deg);
+            background: var(--charcoal);
+            color: var(--bg-canvas);
+            padding: 1.5rem 3rem;
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            box-shadow: 10px 10px 0 var(--terracotta);
+        }
+
+        /* Navigazione Frammentata */
+        nav ul {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav a {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            text-decoration: none;
+            padding: 0.3rem 1rem;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--blue-period);
+            border-bottom-color: var(--ochre);
+            transform: translateX(-5px);
+        }
+
+        /* Sezione Principale: Il Mosaico Cubista */
+        .grid-mosaic {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        /* Pezzo 1: Grande Blocco di Testo con forma organica */
+        .manifesto-box {
+            grid-column: 1 / 7;
+            background: var(--blue-period);
+            color: #fff;
+            padding: 4rem;
+            clip-path: polygon(0% 0%, 100% 4%, 95% 95%, 5% 100%);
+            transform: rotate(1deg);
+        }
+
+        .manifesto-box h1 {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        /* Pezzo 2: Immagine Astratta / Forma Geometrica Pura */
+        .abstract-portrait {
+            grid-column: 7 / 13;
+            position: relative;
+            background: var(--ochre);
+            min-height: 450px;
+            border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+            overflow: hidden;
+            box-shadow: -15px 20px 0 rgba(26, 26, 26, 0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .abstract-portrait:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .abstract-element {
+            position: absolute;
+            background: var(--terracotta);
+            width: 60%;
+            height: 80%;
+            top: -10%;
+            right: 10%;
+            transform: rotate(25deg);
+            opacity: 0.9;
+        }
+
+        .abstract-element-2 {
+            position: absolute;
+            background: var(--charcoal);
+            width: 40%;
+            height: 40%;
+            bottom: 10%;
+            left: 15%;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* Pezzo 3: Card di Contenuto Frammentata Sinistra */
+        .card-left {
+            grid-column: 2 / 6;
+            margin-top: 4rem;
+            background: #fff;
+            padding: 3rem;
+            border-left: 8px solid var(--terracotta);
+            transform: rotate(-1.5deg);
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Pezzo 4: Card di Contenuto Destra */
+        .card-right {
+            grid-column: 7 / 12;
+            margin-top: 2rem;
+            background: var(--charcoal);
+            color: #fff;
+            padding: 3rem;
+            clip-path: polygon(5% 0%, 100% 0%, 92% 100%, 0% 90%);
+        }
+
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pulsanti Angolari */
+        .cta-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background: var(--ochre);
+            color: var(--charcoal);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--terracotta);
+            color: #fff;
+            transform: translate(-4px, -4px);
+            box-shadow: 4px 4px 0 var(--charcoal);
+        }
+
+        /* Footer Spaziale */
+        footer {
+            margin-top: 10rem;
+            padding-top: 3rem;
+            border-top: 2px solid var(--charcoal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            header { grid-template-columns: 1fr; gap: 2rem; }
+            nav ul { align-items: flex-start; flex-direction: row; }
+            .grid-mosaic { grid-template-columns: 1fr; }
+            .manifesto-box, .abstract-portrait, .card-left, .card-right {
+                grid-column: 1 / -1 !important;
+                margin-top: 0 !important;
+            }
+            .manifesto-box h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="structural-line line-v1"></div>
+    <div class="structural-line line-v2"></div>
+    <div class="structural-line line-h1"></div>
+
+    <div class="wrapper">
+        
+        <header>
+            <div class="brand">PICASSO // SYNTHESIS</div>
+            <nav>
+                <ul>
+                    <li><a href="#prospettive">Prospettive</a></li>
+                    <li><a href="#frammenti">Frammenti</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="grid-mosaic">
+            
+            <section id="prospettive" class="manifesto-box">
+                <h1>La scomposizione della forma pura.</h1>
+                <p>Non cerchiamo di riprodurre la realtà visibile, ma di ricomporre lo spazio secondo molteplici punti di vista simultanei. La struttura si libera dal vincolo simmetrico per abitare la funzione pura dell'equilibrio dinamico.</p>
+                <a href="#frammenti" class="cta-btn">Esplora Nodi</a>
+            </section>
+
+            <div class="abstract-portrait">
+                <div class="abstract-element"></div>
+                <div class="abstract-element-2"></div>
+            </div>
+
+            <article id="frammenti" class="card card-left">
+                <h3>01 // Architettura Voci</h3>
+                <p>L'intersezione tra vettori biologici e codice binario genera una terza via geometrica. Ogni elemento vive in una sovrapposizione costante di forme e piani sequenziali.</p>
+                <a href="#" class="cta-btn" style="background: var(--charcoal); color: #fff;">Analizza</a>
+            </article>
+
+            <article class="card card-right">
+                <h3 style="color: var(--ochre);">02 // Sintropia Spaziale</h3>
+                <p>Abbandonare la prospettiva euclidea significa permettere al design di respirare contemporaneamente in tutte le direzioni. Nessun centro fisso, nessuna gerarchia lineare.</p>
+                <a href="#" class="cta-btn" style="background: var(--terracotta); color: #fff;">Sincronizza</a>
+            </article>
+
+        </main>
+
+        <footer id="contatti">
+            <div class="footer-logo">P.S. 2026</div>
+            <div>Spazio Ontologico Aperto // Autopoiesi e Struttura</div>
+            <div>In Costante.</div>
+        </footer>
+    </div>
+
+</body>
+</html>
